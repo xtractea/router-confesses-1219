@@ -1,4 +1,7 @@
-"""The Wi-Fi router finally confesses, in one deadpan line."""
+"""The Wi-Fi router finally confesses, in one deadpan line.
+
+Denial, timing, motive -- in that order, like any good confession.
+"""
 import os
 from pathlib import Path
 
@@ -11,8 +14,9 @@ BEATS = (
 
 
 def confess(beats=BEATS):
+    # Semicolon after the denial; the motive gets the final period.
     line = "; ".join(beats[:2]) + ", " + beats[2] + "."
-    if len(line) > 160:
+    if len(line) > 160 or "\n" in line:
         raise ValueError(len(line))
     return line
 
@@ -24,6 +28,7 @@ def write_entry(line):
         dest = Path(os.environ["MAKEFUN_OUTPUT_DIR"]) / "entry.txt"
     else:
         dest = Path.cwd() / "entry.txt"
+    dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(line + "\n", encoding="utf-8")
     print(line)
 
